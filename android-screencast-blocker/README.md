@@ -15,6 +15,13 @@ in the rest of this repository — kept in its own directory.
   (Settings → Security → Device admin apps), which the app requests directly.
 - **Per-app fallback**: the app's own window also sets `WindowManager.LayoutParams.FLAG_SECURE`,
   so its own content is protected even before admin rights are granted.
+- **Isolate an App**: pick any installed app from a list, and the app launches
+  it with the device-wide screencast block guaranteed on, then walks you
+  through enabling Android's built-in **Screen Pinning** for it (Recents →
+  long-press the app's card → Pin). While pinned, the OS itself prevents
+  switching to any other app or bringing another app's window over it, so
+  combined with the capture block the pinned app is both unrecordable and
+  untouchable by anything else running on the device.
 
 ## Honest limitations
 
@@ -34,6 +41,12 @@ in the rest of this repository — kept in its own directory.
 - **The user can always revoke** Device Admin from Settings, which lifts
   the block — this is standard Android behavior for any admin app and is
   not bypassable from within the app.
+- **Screen Pinning is not programmatic**: forcing another app into lock-task
+  mode without user interaction (`DevicePolicyManager.setLockTaskPackages`)
+  also requires Device Owner. As a plain Device Admin, this app can launch
+  the target app and guide you to Android's Screen Pinning UI, but can't
+  flip it on for you — the OS requires that one manual step (or a
+  long-press) as its own anti-hijacking safeguard.
 
 ## Building
 
@@ -53,3 +66,5 @@ once, or run `gradle wrapper` locally, to generate it.)
 2. Tap **Grant Device Admin** and accept the prompt.
 3. Tap **Block Screencasting** to disable screenshots/recording/casting
    device-wide. Tap again to unblock.
+4. Tap **Isolate an App…**, pick an app from the list, and follow the
+   on-screen prompt to pin it via Android's Screen Pinning.

@@ -19,6 +19,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var statusText: TextView
     private lateinit var adminButton: Button
     private lateinit var toggleButton: Button
+    private lateinit var isolateAppButton: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,9 +35,13 @@ class MainActivity : AppCompatActivity() {
         statusText = findViewById(R.id.statusText)
         adminButton = findViewById(R.id.adminButton)
         toggleButton = findViewById(R.id.toggleButton)
+        isolateAppButton = findViewById(R.id.isolateAppButton)
 
         adminButton.setOnClickListener { requestOrRevokeAdmin() }
         toggleButton.setOnClickListener { toggleBlock() }
+        isolateAppButton.setOnClickListener {
+            startActivity(Intent(this, AppListActivity::class.java))
+        }
 
         refreshUi()
     }

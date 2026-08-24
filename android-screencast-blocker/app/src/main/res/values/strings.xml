@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Screencast Blocker</string>
+    <string name="device_admin_description">Lets this app disable screenshots, screen recording, and screen mirroring/casting device-wide using Android\'s screen capture policy.</string>
+    <string name="button_grant_admin">Grant Device Admin</string>
+    <string name="button_revoke_admin">Revoke Device Admin</string>
+    <string name="button_block">Block Screencasting</string>
+    <string name="button_unblock">Unblock Screencasting</string>
+    <string name="status_need_admin">Grant Device Admin to enable device-wide screencast blocking.</string>
+    <string name="status_blocked">Screencasting is BLOCKED device-wide.</string>
+    <string name="status_unblocked">Screencasting is currently allowed.</string>
+</resources>

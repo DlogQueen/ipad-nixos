@@ -68,3 +68,61 @@ The dependable reset, in order:
 If you believe a specific person had physical or account access, consider not
 alerting them before you're ready, and reach out to a support resource you
 trust.
+
+## `android-adb-forensics.sh`
+
+A **deeper**, read-only forensic collection run from a **computer** (e.g. the
+NixOS ThinkPad) with the tablet plugged in over USB — **no root, no wipe.**
+
+### Why this instead of rooting
+
+On most phones/tablets, getting root means **unlocking the bootloader**, which
+**factory-resets the device** — destroying the very evidence you wanted to
+inspect. ADB's shell user (uid 2000) can already read far more than an on-device
+app like Termux, without root and without wiping. Do this pass first; decide
+about wiping afterwards.
+
+### What it collects (all read-only, saved onto the computer)
+
+- Device identity + **verified-boot state** (detects an unlocked/custom boot image)
+- **Device-admin / device-owner / profile-owner** apps *(Termux can't see this)*
+- Enabled **Accessibility services** and **notification listeners**, active keyboard
+- Every third-party app's **install source, install/update time, and granted
+  high-risk permissions** (mic, camera, SMS, call log, location, accessibility…),
+  written to a sortable `app-summary.tsv`
+- All running processes, connectivity/network stats, full `settings` dumps
+- Optional: copy non-Play **APKs** for offline scanning (`PULL_APKS=1`) and a full
+  **bugreport** (`BUGREPORT=1`)
+
+Everything lands in a timestamped `android-forensics-<serial>-<time>/` folder, so
+the evidence lives **off** the device.
+
+### Requirements & setup
+
+On the computer, install `adb`:
+
+```sh
+nix-shell -p android-tools     # Nix / NixOS
+# or: sudo apt install adb      (Debian/Ubuntu)
+# or: brew install android-platform-tools   (macOS)
+```
+
+On the tablet (one time): Settings → About → tap **Build number** 7× → Developer
+options → enable **USB debugging**. Plug in via USB and tap **Allow**.
+
+### Run it
+
+```sh
+bash android-adb-forensics.sh                 # collect + analyse
+PULL_APKS=1 bash android-adb-forensics.sh      # also copy non-Play APKs
+BUGREPORT=1 bash android-adb-forensics.sh       # also grab a full bugreport (large)
+ADB_SERIAL=<serial> bash android-adb-forensics.sh   # if several devices attached
+```
+
+### Still limited without root
+
+ADB **cannot** read another app's *private* `/data/data` files. If real doubt
+remains after this pass, you now have evidence saved off-device — pull suspicious
+APKs, scan them offline, and then factory-reset if you want certainty (unlocking
+to root would wipe it anyway, with the added downside of permanently lowering the
+device's protections).
